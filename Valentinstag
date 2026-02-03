@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eine Frage 💌</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      display:flex; min-height:100vh; margin:0; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, #ffe6f0, #fff7e6);
+      color:#2b2b2b; text-align:center; padding:24px;
+    }
+    .card { background: rgba(255,255,255,.85); backdrop-filter: blur(6px);
+      border-radius: 20px; padding: 28px; max-width: 520px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    p { margin: 10px 0 18px; font-size: 18px; line-height: 1.4; }
+    .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    button { border:0; border-radius: 14px; padding: 12px 18px; font-size: 16px;
+      cursor:pointer; transition: transform .08s ease;
+    }
+    button:active { transform: scale(.98); }
+    #yes { background:#ff4d8d; color:white; }
+    #no { background:#f1f1f1; color:#333; position: relative; }
+    .small { font-size: 14px; opacity:.75; margin-top: 14px; }
+    #result { font-size: 20px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hey du 💖</h1>
+    <p>Ich hab da eine kleine Frage…<br><strong>Willst du mein Valentinstag-Date sein?</strong> 🌹</p>
+
+    <div class="btns">
+      <button id="yes">Jaaa 😍</button>
+      <button id="no">Hmm… 🤔</button>
+    </div>
+
+    <div id="result"></div>
+    <div class="small">P.S. Du bist mein Lieblingsmensch. ✨</div>
+  </div>
+
+  <script>
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const result = document.getElementById('result');
+
+    yes.addEventListener('click', () => {
+      result.textContent = "Yay! 💘 Dann ist es ein Date! 🥰";
+      confetti();
+    });
+
+    // süßes "Nein"-Button Ausweichen
+    no.addEventListener('mouseenter', () => moveNo());
+    no.addEventListener('click', () => moveNo());
+
+    function moveNo() {
+      const x = (Math.random() * 220) - 110;
+      const y = (Math.random() * 140) - 70;
+      no.style.transform = `translate(${x}px, ${y}px)`;
+      result.textContent = "Hehe… probier’s nochmal 😇";
+    }
+
+    // mini confetti ohne libs
+    function confetti() {
+      for (let i = 0; i < 80; i++) {
+        const s = document.createElement('span');
+        s.textContent = ["💖","✨","💘","🌸","❤️"][Math.floor(Math.random()*5)];
+        s.style.position = 'fixed';
+        s.style.left = (Math.random()*100) + 'vw';
+        s.style.top = '-10px';
+        s.style.fontSize = (14 + Math.random()*18) + 'px';
+        s.style.transition = 'transform 1.6s linear, opacity 1.6s linear';
+        document.body.appendChild(s);
+        requestAnimationFrame(() => {
+          s.style.transform = `translateY(${100 + Math.random()*120}vh) rotate(${Math.random()*360}deg)`;
+          s.style.opacity = '0';
+        });
+        setTimeout(() => s.remove(), 1700);
+      }
+    }
+  </script>
+</body>
+</html>
